@@ -1,0 +1,27 @@
+{
+  "title": "Tenfo",
+  "description": "A beta platform that turns plain-language requests into versioned work briefs, with explicit human approvals, an audit trail, and PayPal Sandbox integration.",
+  "context": "People can describe the work they need without already knowing the technical language a professional uses to define it.",
+  "overview": "Tenfo helps requesters clarify their needs and edit a proposed brief before approving it. The original request, AI suggestions, user edits, and approved scope are stored separately. The professional accepts the proposed work explicitly, and the requester records review findings and authorizes payment as separate decisions.\n\nThe hosted beta opens at sign-in. Payment evaluation uses PayPal Sandbox or simulated payments, depending on account mode.",
+  "problem": "A plain-language request is a useful starting point, but it may omit the details a professional needs. Treating a model suggestion as an agreed requirement could bind someone to terms they did not approve.",
+  "solution": "AI proposes interpretations and helps compose a brief. The requester edits and approves a specific version before contacting a professional. Later changes, work acceptance, and payment release have their own approvals and attributable records.",
+  "architecture": "Next.js route handlers validate requests and authorize the signed-in actor before calling shared TypeScript domain services. PostgreSQL stores versioned intake, contracts, reviews, and payment state through Drizzle ORM, with SQL migrations in packages/shared/drizzle. A separate pg-boss worker processes background jobs.\n\nVitest suites cover intake, contract changes, idempotency, and payment policy. The repository documents local setup, how to run tests, and how to use a disposable database for integration tests.",
+  "decisions": [
+    "Keep suggestions, approved scope, and executed actions as separate records so a reviewer can trace each decision to its source.",
+    "Require a new approval for changes to agreed terms or payment release, independent of earlier approvals."
+  ],
+  "features": [
+    "AI-guided intake with editable, versioned briefs and explicit requester approval",
+    "Task-linked messaging and professional acceptance of proposed work",
+    "Review findings and payment decisions recorded independently",
+    "PayPal Sandbox orders, capture, webhooks, and reconciliation, plus a simulated mode for evaluation"
+  ],
+  "technologies": ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "pg-boss", "Vitest", "PayPal Sandbox"],
+  "images": [],
+  "status": "in-progress",
+  "featured": true,
+  "githubUrl": "https://github.com/saleke/workpay",
+  "liveUrl": "https://workpay-beta.56.228.111.53.sslip.io/",
+  "eyebrow": "PROJECT / 06",
+  "order": 3
+}

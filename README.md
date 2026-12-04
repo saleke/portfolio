@@ -7,6 +7,45 @@ The portfolio presents my projects, the technologies I work with, and the
 technical direction I am developing. All of it is editable from a
 password-protected admin area without touching code.
 
+## Backend project evidence
+
+* **[FrankLucy Operations Platform](https://saleke.is-a.dev/projects/franklucy-operations-platform):**
+  [Signed staff sessions](https://github.com/saleke/franklucy/blob/main/src/lib/auth.ts),
+  branch permissions, and transactional checkout. Review the
+  [Prisma schema](https://github.com/saleke/franklucy/blob/main/prisma/schema.prisma),
+  [SQL migrations](https://github.com/saleke/franklucy/tree/main/prisma/migrations),
+  [service tests](https://github.com/saleke/franklucy/blob/main/scripts/operations.test.ts), and
+  [HTTP tests](https://github.com/saleke/franklucy/blob/main/scripts/http.test.ts).
+  The [Vercel deployment](https://franklucy-8xva.vercel.app/) requires staff sign-in;
+  the [local verification steps](https://github.com/saleke/franklucy#operations-and-verification)
+  use a disposable PostgreSQL database and synthetic records.
+* **[Nexus](https://saleke.is-a.dev/projects/nexus):** Token-authenticated FastAPI
+  ingestion, pgvector search, and retryable event delivery. See the
+  [API request and response examples](https://github.com/saleke/nexus#api--integration-specification),
+  [PostgreSQL schema](https://github.com/saleke/nexus/blob/main/post_clustering_pipeline/schema.sql),
+  and [pytest suites](https://github.com/saleke/nexus/tree/main/tests).
+  The [local Compose stack](https://github.com/saleke/nexus#docker-compose-recommended)
+  serves the interactive API specification at `/docs`.
+* **[Tenfo](https://saleke.is-a.dev/projects/tenfo):** Versioned work briefs and
+  explicit approvals for AI-assisted scoping. Review the
+  [Drizzle migrations](https://github.com/saleke/workpay/tree/main/packages/shared/drizzle),
+  [session tests](https://github.com/saleke/workpay/blob/main/apps/web/tests/server/session.test.ts),
+  [intake tests](https://github.com/saleke/workpay/blob/main/packages/shared/src/domain/intake/intake.test.ts),
+  and [payment policy tests](https://github.com/saleke/workpay/blob/main/packages/shared/src/domain/payments/policy.test.ts).
+  The [hosted beta](https://workpay-beta.56.228.111.53.sslip.io/) opens at sign-in.
+  Payment evaluation uses PayPal Sandbox or simulated payments.
+* **[Groupie Tracker](https://saleke.is-a.dev/projects/groupie-tracker):** Standard-library
+  Go [HTTP and JSON handlers](https://github.com/saleke/groupie-tracker/blob/main/internal/web/handlers.go),
+  with a cache and embedded offline catalog. The
+  [handler tests](https://github.com/saleke/groupie-tracker/blob/main/internal/web/web_test.go)
+  and [catalog-store tests](https://github.com/saleke/groupie-tracker/blob/main/internal/catalog/store_test.go)
+  are part of the race-checked suite: `go test -race ./...`.
+  In a local check with the upstream returning `503`, `GET /api/status` returned
+  `200` with `source: "snapshot"`, and `GET /api/artists` returned the offline catalog.
+* **This portfolio:** The [GitHub Actions workflow](.github/workflows/ci.yml) runs
+  type checking, linting, content validation, the production build, and
+  [Playwright tests](tests/e2e) for the public site and admin sign-in.
+
 ## Tech Stack
 
 * **Next.js** | React framework
@@ -224,8 +263,12 @@ content/
 ├── focus.json          # current direction and what it involves
 └── projects/
     ├── ascii-art-web.json
+    ├── franklucy-operations-platform.json
+    ├── groupie-tracker.json
+    ├── nexus.json
     ├── portfolio.json
-    └── school-website.json
+    ├── school-website.json
+    └── tenfo.json
 ```
 
 The **filename is the slug**. `content/projects/portfolio.json` is served at

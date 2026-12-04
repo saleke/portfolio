@@ -2,7 +2,8 @@
   "groups": [
     { "title": "Languages", "items": ["Go", "Python", "TypeScript"] },
     { "title": "Frontend", "items": ["React", "Next.js", "HTML", "CSS"] },
-    { "title": "Backend", "items": ["Go", "Python"] },
-    { "title": "Database", "items": ["PostgreSQL"] }
+    { "title": "Backend", "items": ["Go net/http", "FastAPI", "Celery", "Next.js route handlers"] },
+    { "title": "Database", "items": ["PostgreSQL", "pgvector", "Prisma", "Drizzle ORM"] },
+    { "title": "Testing and CI", "items": ["Go testing / httptest", "pytest", "Vitest", "Playwright", "GitHub Actions"] }
   ]
 }

@@ -6,7 +6,7 @@
   "hero": {
     "availability": "Learning and building",
     "overline": "FULL STACK WEB DEVELOPMENT",
-    "lede": "I build full stack web applications while developing deeper expertise in software engineering and networking, with growing interests in cybersecurity and artificial intelligence.",
+    "lede": "I build web applications and backend services with Go, Python, and TypeScript. My projects use authenticated APIs, PostgreSQL, and automated tests to verify business rules and service behavior.",
     "stack": [
       "Go",
       "Python",
@@ -43,7 +43,7 @@
     "projects": {
       "index": "02 / SELECTED WORK",
       "title": "Projects with a point of view.",
-      "intro": "A growing record of things built to learn something real."
+      "intro": "Case studies with source code, API and database design, automated tests, and deployment links where available."
     },
     "stack": {
       "index": "03 / TECHNOLOGY",

@@ -1,0 +1,26 @@
+{
+  "title": "Groupie Tracker",
+  "description": "A standard-library Go web app that combines four API feeds into searchable artist profiles and concert schedules, with a cache and offline fallback.",
+  "context": "Artist details, concert locations, and date-to-location mappings arrive separately. The app brings them together in one catalog that visitors can search.",
+  "overview": "Groupie Tracker merges artist, location, date, and relation data and serves it as HTML pages and JSON. The search form works without JavaScript, with live results as a progressive enhancement.\n\nThe race-checked Go test suite passed across all five packages. The tests cover catalog merging, upstream failures, concurrent cache refresh, and HTTP handler behavior.",
+  "problem": "The upstream API splits the catalog across four endpoints and may return incomplete data or become unavailable. Search and artist pages should remain useful when that happens.",
+  "solution": "The app merges the available feeds by artist ID. When the upstream is unreachable it serves the last successful catalog or an embedded snapshot, and labels the data source so visitors know what they are seeing.",
+  "architecture": "Go's net/http serves HTML rendered with html/template and JSON endpoints for artists, search, and catalog status. A shared catalog store uses bounded fetch timeouts and coordinates concurrent refreshes so requests can reuse the same result. The upstream client and HTTP handlers are exercised with Go's testing and httptest packages.",
+  "decisions": [
+    "Use the Go standard library so the app builds without downloading third-party packages.",
+    "Share catalog logic between the HTML and JSON endpoints so both report the same data and fallback state."
+  ],
+  "features": [
+    "Server-rendered artist profiles and concert schedules, with JSON routes for catalog and search",
+    "Cached and embedded offline data when the upstream API is unavailable",
+    "Local verification with go test -race ./..."
+  ],
+  "technologies": ["Go", "net/http", "html/template", "httptest", "JavaScript"],
+  "images": [],
+  "status": "completed",
+  "featured": false,
+  "githubUrl": "https://github.com/saleke/groupie-tracker",
+  "liveUrl": "",
+  "eyebrow": "PROJECT / 07",
+  "order": 5
+}

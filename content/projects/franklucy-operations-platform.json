@@ -1,8 +1,8 @@
 {
   "title": "FrankLucy Operations Platform",
-  "description": "A multi branch operations platform for beverage and commercial distribution that runs point of sale, inventory, credit accounts, staff attendance, and end of shift cash reconciliation behind a single login. It gives a growing chain the control of an enterprise system without the cost of one.",
+  "description": "A multi-branch operations platform for point of sale, inventory, customer credit, and cash reconciliation. Signed sessions and branch-scoped permissions protect operational data.",
   "context": "Built for a wholesale and retail distributor operating several branches under one owner, where the same products, staff, and cash pass through many hands in a single day. The assumption is that staff are busy and error prone, so every rule the business depends on is enforced by the server rather than left to memory or trust.",
-  "overview": "FrankLucy gives a multi branch distributor one place to sell, watch stock, manage staff, and balance the cash drawer. Stock, money, and permissions are all resolved on the server inside database transactions, so the numbers in the interface are the same numbers in the ledger. Every sale, receipt, transfer, payout, and correction leaves a trail showing who did it, when, and what changed.",
+  "overview": "FrankLucy gives a multi-branch distributor one place to sell, track stock, manage staff, and balance the cash drawer. The checkout service writes the sale, stock movements, and audit record in one PostgreSQL transaction. Signed sessions identify staff, and server-side permission checks determine which branches and operations they can access.\n\nThe Vercel deployment opens at staff sign-in. To verify the workflow locally, the repository documents how to apply the Prisma migrations to a disposable PostgreSQL database and run service and HTTP integration tests with synthetic records.",
   "problem": "Distributors typically run sales, stock, and cash in separate notebooks or spreadsheets, so no single number can be trusted. A crate sold from the shelf never reaches the inventory file, the cashier counts the drawer days later and the variance cannot be explained, and a customer who owes money exists only as a line in a book. When disputes happen there is no record of who adjusted a price, moved stock between branches, or approved a correction. Manual numbering of invoices also collides the moment two branches issue numbers on the same day.",
   "solution": "The platform puts point of sale, a per branch inventory ledger, inter branch transfers, attendance, customer credit, and drawer reconciliation under one login with one identity model. Stock is held in base pieces, so selling one crate and one bottle from the same cart can never double count, and a partially available crate is reported honestly as full crates plus loose pieces. Money is handled with decimal arithmetic and prices are read from the database at the moment of sale, so a tampered request cannot change what a customer is charged. Each branch runs its own atomic sequence for invoice, transfer, and drawer numbers, so identifiers stay unique and gap free without a locking service.",
   "architecture": "A Next.js App Router frontend renders server components for data heavy screens and client workspaces for the interactive ones. Those screens call route handlers, which do nothing but validate input and delegate, so all business logic lives in service modules under src/modules. Services check the caller's permissions and branch scope on every call, then run writes inside a single Prisma transaction against PostgreSQL, so a sale cannot record an invoice without also decrementing stock and writing its audit entry. zod validates every payload at the boundary, decimal.js keeps all money exact, and idempotency keys make a retried checkout return the original invoice rather than charging twice. Sessions are HMAC signed cookies compared in constant time, with bcrypt password hashing and a permissions table queried fresh on each request rather than trusted from a token.",
@@ -36,11 +36,12 @@
     "Printable invoices in A4 and thermal layouts carrying the company registration number, tax id, bank remittance details, and payment terms",
     "A forensic audit log storing actor, action, entity, branch, reason, and before and after values, written at 29 separate points across the domain",
     "A daily dashboard showing revenue, cash in till, low stock alerts, attendance, and the most recent activity needing attention",
-    "An eight phase integration suite that exercises sales, receiving, transfers, damage, attendance, credit, and the audit trail against a real database"
+    "PostgreSQL service integration tests for concurrent checkout, cash drawer operations, cross-branch repayments, stock, and attendance approval in scripts/operations.test.ts",
+    "HTTP integration tests for sign-in, permissions, branch inventory, checkout and repayment retries, and drawer reporting in scripts/http.test.ts"
   ],
   "technologies": [
-    "Next.js 14",
-    "React 18",
+    "Next.js",
+    "React",
     "TypeScript",
     "PostgreSQL",
     "Prisma",
